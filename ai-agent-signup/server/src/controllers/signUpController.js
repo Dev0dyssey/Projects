@@ -1,4 +1,4 @@
-const openaiService = require("../services/openaiService");
+const openaiService = require("../services/openAiService");
 const Database = require("better-sqlite3");
 
 const db = new Database("./db.sqlite3");

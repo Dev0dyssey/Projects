@@ -24,7 +24,6 @@ const getOpenAIResponse = async (userMessage) => {
 
   try {
     const parsedResponse = JSON.parse(content);
-    console.log(parsedResponse);
     if (
       typeof parsedResponse === "object" ||
       (parsedResponse !== null && "message" in parsedResponse)

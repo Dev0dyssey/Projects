@@ -36,10 +36,13 @@ export function activate(context: vscode.ExtensionContext) {
 }
 
 async function refactorCode(code: string): Promise<string | undefined> {
+  if (!OPENAI_API_KEY) {
+    vscode.window.showErrorMessage("Set OPENAI_API_KEY before refactoring.");
+    return undefined;
+  }
   const prompt = `Refactor the following code and add comments explaining the changes:\n\n${code}\n`;
 
   try {
-	console.log("POST: ", OPENAI_API_KEY);
     const response = await axios.post(
       OPENAI_API_URL,
       {
@@ -61,10 +64,9 @@ async function refactorCode(code: string): Promise<string | undefined> {
     );
 
     const refactoredCode = response.data.choices[0].message.content;
-	console.log("Response: ", refactoredCode);
     return refactoredCode;
-  } catch (error) {
-    vscode.window.showErrorMessage("Error during code refactoring: " + error);
+  } catch {
+    vscode.window.showErrorMessage("Could not refactor the file. Check your API configuration.");
     return undefined;
   }
 }

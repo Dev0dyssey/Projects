@@ -35,10 +35,9 @@ app.post("/api/agent", async (req, res) => {
         },
       }
     );
-    console.log("OPEN AI RESPONSE", response.data.choices[0].message.content);
     res.send(response.data);
   } catch (error) {
-    console.error("Open AI error", error);
+    console.error("OpenAI request failed", error.response?.status);
     res.status(500).send({ message: "Error with calling OpenAI API" });
   }
 });
